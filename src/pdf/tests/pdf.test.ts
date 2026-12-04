@@ -224,7 +224,8 @@ describe('PDF', () => {
                         timestampUrl: 'https://freetsa.org/tsr'
                     })
             ],
-            ['render', () => PDF.render({ files, format: 'jpeg' })]
+            ['render', () => PDF.render({ files, format: 'jpeg' })],
+            ['clear-metadata', () => PDF.clearMetadata({ files })]
         ])('should post %s to its own route', async (route, call) => {
             const buffer = await call();
             expect(buffer).toEqual(await getResponseBuffer());
@@ -261,6 +262,21 @@ describe('PDF', () => {
                 ['opacity', '0.5'],
                 ['rotation', '45'],
                 ['pages', 'odd,!1']
+            ]);
+        });
+
+        it('should send dropSignatures and fileBookmarks as fields', async () => {
+            await PDF.merge({
+                files,
+                dropSignatures: true,
+                fileBookmarks: { labels: { 'report.pdf': 'Report' } }
+            });
+            expect(fields()).toEqual([
+                ['dropSignatures', 'true'],
+                [
+                    'fileBookmarks',
+                    JSON.stringify({ labels: { 'report.pdf': 'Report' } })
+                ]
             ]);
         });
 
@@ -369,7 +385,8 @@ describe('PDF', () => {
                     encrypted: false,
                     tagged: false,
                     linearized: false,
-                    formFields: false
+                    formFields: false,
+                    signed: true
                 }
             };
             mockJson(info);

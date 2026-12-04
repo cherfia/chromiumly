@@ -160,7 +160,9 @@ export class PDF {
     }
 
     /** Appends the PDFs into one, in the alphanumeric order of their names. */
-    public static merge(options: PdfRequestOptions): Promise<Buffer> {
+    public static merge(
+        options: PdfStageRouteOptions<'merge'>
+    ): Promise<Buffer> {
         return this.runStage('merge', options);
     }
 
@@ -238,6 +240,13 @@ export class PDF {
         return this.runStage('set-metadata', options);
     }
 
+    /** Removes the document information and the XMP metadata. Needs Gotenberg 9.11 or later. */
+    public static clearMetadata(
+        options: PdfStageRouteOptions<'clear-metadata'>
+    ): Promise<Buffer> {
+        return this.runStage('clear-metadata', options);
+    }
+
     /** Replaces the bookmarks. */
     public static setBookmarks(
         options: PdfStageRouteOptions<'set-bookmarks'>
@@ -253,13 +262,15 @@ export class PDF {
     }
 
     /** Burns the form fields into the pages. */
-    public static flattenForm(options: PdfRequestOptions): Promise<Buffer> {
+    public static flattenForm(
+        options: PdfStageRouteOptions<'flatten-form'>
+    ): Promise<Buffer> {
         return this.runStage('flatten-form', options);
     }
 
     /** Replaces transparent content with opaque content. */
     public static flattenTransparency(
-        options: PdfRequestOptions
+        options: PdfStageRouteOptions<'flatten-transparency'>
     ): Promise<Buffer> {
         return this.runStage('flatten-transparency', options);
     }

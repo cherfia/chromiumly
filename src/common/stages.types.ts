@@ -116,10 +116,43 @@ export type EncryptPermissions = {
     assemble?: boolean;
 };
 
-export type MergeStage = { op: 'merge' };
+/**
+ * The option of the stages that rewrite the PDF whole, which drops signatures: without it, a signed PDF is refused
+ * with a 400. Needs Gotenberg 9.6 or later.
+ */
+export type RewriteOptions = {
+    /** Removes the signatures of a signed PDF, and keeps their visible appearance on the page. */
+    dropSignatures?: boolean;
+};
+
+/** Where a stamp sits against the page as a viewer shows it; `x` and `y` then move it from there. */
+export type StampPosition =
+    | 'center'
+    | 'top-left'
+    | 'top'
+    | 'top-right'
+    | 'left'
+    | 'right'
+    | 'bottom-left'
+    | 'bottom'
+    | 'bottom-right';
+
+/** Adds one bookmark per merged PDF, at its first page, with the PDF's own bookmarks nested under it. */
+export type FileBookmarks = {
+    /** The sources to label each bookmark from, in order; `filename` always comes last. Default: title, then filename. */
+    label?: ('title' | 'filename')[];
+    /** The label of the PDFs it names by filename, such as `{ 'annex.pdf': 'Annex' }`. */
+    labels?: Record<string, string>;
+};
+
+export type MergeStage = RewriteOptions & {
+    op: 'merge';
+    /** One bookmark per PDF; `{}` labels each by its title, or its filename. Needs Gotenberg 9.7 or later. */
+    fileBookmarks?: FileBookmarks;
+};
 
 /** Set `every` or `ranges`, not both. */
-export type SplitStage = {
+export type SplitStage = RewriteOptions & {
     op: 'split';
     /** Cuts every this many pages, at least 1. */
     every?: number;
@@ -127,11 +160,17 @@ export type SplitStage = {
     ranges?: PageSelection[];
 };
 
-export type SelectStage = { op: 'select'; pages: PageSelection };
+export type SelectStage = RewriteOptions & {
+    op: 'select';
+    pages: PageSelection;
+};
 
-export type DeleteStage = { op: 'delete'; pages: PageSelection };
+export type DeleteStage = RewriteOptions & {
+    op: 'delete';
+    pages: PageSelection;
+};
 
-export type InsertStage = {
+export type InsertStage = RewriteOptions & {
     op: 'insert';
     source: StageFile;
     /** Inserts after this page; `0` inserts before the first page. Default 0. */
@@ -140,7 +179,7 @@ export type InsertStage = {
     sourcePages?: PageSelection;
 };
 
-export type ComposeStage = {
+export type ComposeStage = RewriteOptions & {
     op: 'compose';
     paperSize?: PaperSize;
     /** A number in inches, or a number with a unit: `6in`, `15cm`, `152mm`, `432pt`, `576px`. */
@@ -158,6 +197,8 @@ export type RotateStage = {
 
 export type StampTextStage = {
     op: 'stamp-text';
+    /** Places the stamp against the page; `x` and `y` then move it right and up. Needs Gotenberg 9.4 or later. */
+    position?: StampPosition;
     text: string;
     pages?: PageSelection;
     /** Points from the left edge. Default 0. */
@@ -178,6 +219,8 @@ export type StampTextStage = {
 
 export type StampImageStage = {
     op: 'stamp-image';
+    /** Places the stamp against the page; `x` and `y` then move it right and up. Needs Gotenberg 9.4 or later. */
+    position?: StampPosition;
     /** A `.png`, `.jpg` or `.jpeg` image. */
     image: StageFile;
     pages?: PageSelection;
@@ -192,6 +235,8 @@ export type StampImageStage = {
 
 export type StampPdfStage = {
     op: 'stamp-pdf';
+    /** Places the stamp against the page; `x` and `y` then move it right and up. Needs Gotenberg 9.4 or later. */
+    position?: StampPosition;
     source: StageFile;
     /** Default 1. */
     sourcePage?: number;
@@ -217,6 +262,9 @@ export type SetMetadataStage = {
     modDate?: string;
 };
 
+/** Removes the document information and the XMP metadata, rewriting the file. Needs Gotenberg 9.11 or later. */
+export type ClearMetadataStage = RewriteOptions & { op: 'clear-metadata' };
+
 export type SetBookmarksStage = { op: 'set-bookmarks'; bookmarks: Bookmark[] };
 
 export type SetFormStage = {
@@ -225,16 +273,21 @@ export type SetFormStage = {
     fields: Record<string, string | string[]>;
 };
 
-export type FlattenFormStage = { op: 'flatten-form' };
+export type FlattenFormStage = RewriteOptions & { op: 'flatten-form' };
 
-export type FlattenTransparencyStage = { op: 'flatten-transparency' };
+export type FlattenTransparencyStage = RewriteOptions & {
+    op: 'flatten-transparency';
+};
 
-export type ConvertColorsStage = {
+export type ConvertColorsStage = RewriteOptions & {
     op: 'convert-colors';
     target: 'cmyk' | 'rgb' | 'gray' | 'output-intent';
 };
 
-export type RedactStage = { op: 'redact'; regions: RedactRegion[] };
+export type RedactStage = RewriteOptions & {
+    op: 'redact';
+    regions: RedactRegion[];
+};
 
 export type AutotagStage = { op: 'autotag' };
 
@@ -257,14 +310,18 @@ export type ExtractAttachmentsStage = {
 
 export type ExtractTextStage = {
     op: 'extract-text';
+    /** `text` (default), or `markdown` for a `.md` file with the headings, lists, tables and links the PDF's structure gives. Needs Gotenberg 9.8 or later. */
+    format?: 'text' | 'markdown';
     pages?: PageSelection;
     invisible?: boolean;
     artifacts?: boolean;
     annotations?: boolean;
 };
 
-export type OptimizeStage = {
+export type OptimizeStage = RewriteOptions & {
     op: 'optimize';
+    /** Compresses the streams a producer left uncompressed; on by default. Needs Gotenberg 9.9 or later. */
+    compressStreams?: boolean;
     objectStreams?: boolean;
     dedup?: boolean;
     recompressImages?: boolean;
@@ -272,7 +329,7 @@ export type OptimizeStage = {
 };
 
 /** Set `userPassword`, `ownerPassword`, or both. */
-export type EncryptStage = {
+export type EncryptStage = RewriteOptions & {
     op: 'encrypt';
     userPassword?: string;
     ownerPassword?: string;
@@ -281,9 +338,12 @@ export type EncryptStage = {
     permissions?: EncryptPermissions;
 };
 
-export type DecryptStage = { op: 'decrypt'; password?: string };
+export type DecryptStage = RewriteOptions & {
+    op: 'decrypt';
+    password?: string;
+};
 
-export type RemediateStage = {
+export type RemediateStage = RewriteOptions & {
     op: 'remediate';
     profile: ConformanceProfiles;
     /** BCP 47 tag. Default `en`. */
@@ -339,6 +399,7 @@ export type Stage =
     | StampImageStage
     | StampPdfStage
     | SetMetadataStage
+    | ClearMetadataStage
     | SetBookmarksStage
     | SetFormStage
     | FlattenFormStage

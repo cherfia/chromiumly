@@ -467,6 +467,21 @@ describe('LibreOfficeUtils', () => {
             });
         });
 
+        describe('when Gotenberg 9.4 to 9.12 fields are passed', () => {
+            it('should append locale, showTrackedChanges and failOnMissingFonts', async () => {
+                await LibreOfficeUtils.customize(data, {
+                    locale: 'de-DE',
+                    showTrackedChanges: true,
+                    failOnMissingFonts: true
+                });
+                expect(mockFormDataAppend.mock.calls).toEqual([
+                    ['locale', 'de-DE'],
+                    ['showTrackedChanges', 'true'],
+                    ['failOnMissingFonts', 'true']
+                ]);
+            });
+        });
+
         describe('when lossless image compression is passed', () => {
             it('should append nativeLosslessImageCompression', async () => {
                 await LibreOfficeUtils.customize(data, {

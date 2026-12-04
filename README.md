@@ -99,6 +99,8 @@ run();
 | `7.x`      | `9.x`     |
 | `6.x`      | `8.x`     |
 
+Some options need a newer Gotenberg 9 release; their docs say which, such as `clear-metadata` (9.11 or later). An older server answers 400 to an option it doesn't know, and Chromiumly only sends the options you set.
+
 Gotenberg 9 renamed most fields, moved post-processing into ordered [stages](#stages), and replaced the `/forms/pdfengines` routes with `/forms/pdf`. Its requests and Gotenberg 8's are not interchangeable: Chromiumly 7 can't talk to Gotenberg 8, and Chromiumly 6 can't talk to Gotenberg 9.
 
 **Which version do I need?**
@@ -367,7 +369,17 @@ file will look like.
 type PageProperties = {
     singlePage?: boolean; // Print the entire content in one single page (default false)
     paperSize?:
-        'A3' | 'A4' | 'A5' | 'B4' | 'B5' | 'Letter' | 'Legal' | 'Tabloid'; // Named paper size (default Letter)
+        | 'A0'
+        | 'A1'
+        | 'A2'
+        | 'A3'
+        | 'A4'
+        | 'A5'
+        | 'B4'
+        | 'B5'
+        | 'Letter'
+        | 'Legal'
+        | 'Tabloid'; // Named paper size (default Letter)
     size?: {
         width?: number | string; // Overrides the width paperSize sets (number in inches or string with units)
         height?: number | string; // Overrides the height paperSize sets (number in inches or string with units)
@@ -505,7 +517,17 @@ Similarly to Chromium's route `convert` method, this method takes an optional `p
 type PageProperties = {
     password?: string; // Password to open the source document
     paperSize?:
-        'A3' | 'A4' | 'A5' | 'B4' | 'B5' | 'Letter' | 'Legal' | 'Tabloid'; // Paper size for every page; without it, each document keeps its own
+        | 'A0'
+        | 'A1'
+        | 'A2'
+        | 'A3'
+        | 'A4'
+        | 'A5'
+        | 'B4'
+        | 'B5'
+        | 'Letter'
+        | 'Legal'
+        | 'Tabloid'; // Paper size for every page; without it, each document keeps its own
     paperWidth?: number | string; // Overrides the width paperSize sets
     paperHeight?: number | string; // Overrides the height paperSize sets
     landscape?: boolean; // Paper orientation landscape (default false)
@@ -544,6 +566,9 @@ In addition to `properties`, the `convert()` method accepts the following option
 - `pageLayout`: how a viewer lays the pages out (`default`, `singlePage`, `oneColumn` or `twoColumnRight`).
 - `resizeWindowToInitialPage`, `centerWindow`, `openInFullScreenMode`, `displayPDFDocumentTitle`, `hideViewerMenubar`, `hideViewerToolbar`, `hideViewerWindowControls`, `useTransitionEffects`, `openBookmarkLevels`: viewer preferences.
 - **Native watermarks** (drawn during export): `nativeWatermarkText` or `nativeTiledWatermarkText`, with `nativeWatermarkColor` (`#rrggbb`), `nativeWatermarkFontSize`, `nativeWatermarkRotation` (degrees, counter-clockwise) and `nativeWatermarkFont`.
+- `locale`: a BCP 47 tag, such as `de-DE`, for dates, numbers, currencies and the page size of a document that sets none (Gotenberg 9.4+).
+- `showTrackedChanges`: show tracked changes marked up instead of accepting them (Gotenberg 9.10+).
+- `failOnMissingFonts`: answer 409 when the document uses fonts the server lacks, instead of substituting them (Gotenberg 9.12+).
 - `stages`: post-processing to run on the exported PDFs, in order — see [Stages](#stages). `{ op: 'merge' }` joins the documents into one PDF.
 - `archives` / `downloadFrom`: see [Files, Archives and Downloads](#files-archives-and-downloads).
 - `webhook`: see [Webhooks](#webhooks).
@@ -571,6 +596,7 @@ A stage is one operation on a PDF: merge, stamp, sign, make PDF/A, and so on. Go
 | `rotate`                                   | Turns `pages` by `angle`, a multiple of 90                                              |
 | `stamp-text` / `stamp-image` / `stamp-pdf` | Draws text, a PNG/JPEG `image`, or a page of a `source` PDF over pages                  |
 | `set-metadata` / `set-bookmarks`           | Writes the document information, or replaces the bookmarks                              |
+| `clear-metadata`                           | Removes the document information and the XMP metadata (Gotenberg 9.11+)                 |
 | `set-form` / `flatten-form`                | Fills form fields, or burns them into the pages                                         |
 | `flatten-transparency` / `convert-colors`  | Replaces transparency; converts every color to `cmyk`, `rgb`, `gray` or `output-intent` |
 | `redact`                                   | Removes the content under each region from the file itself                              |
@@ -584,6 +610,36 @@ A stage is one operation on a PDF: merge, stamp, sign, make PDF/A, and so on. Go
 | `extract-attachments` / `extract-text`     | Returns the embedded files, or the text, next to the PDF                                |
 
 Options of type _pages_ take Gotenberg's [page selections](https://gotenberg.dev/docs/pdf/pipe#page-selections): `3`, `2-5`, `3-`, `odd`, `even`, `last`, `!1`, comma-separated. Gotenberg checks the [order rules](https://gotenberg.dev/docs/pdf/pipe#order-rules) — `decrypt` first, `render` and the extracts last, at most one `remediate`, `encrypt`, `sign` and `timestamp` — and answers 400 with the broken rule.
+
+**Newer options.**
+
+- `dropSignatures: true` lets a stage that rewrites the PDF (`merge`, `split`, `select`, `delete`, `insert`, `compose`, `optimize`, `encrypt`, `decrypt`, `flatten-form`, `flatten-transparency`, `convert-colors`, `redact`, `remediate`, `clear-metadata`) process a signed PDF, removing its signatures but keeping their appearance; without it, a signed PDF is refused (Gotenberg 9.6+).
+- `position` places a stamp against the page (`'center'`, `'top-left'` … `'bottom-right'`), `x` and `y` then moving it from there (Gotenberg 9.4+).
+- `merge` takes `fileBookmarks`: one bookmark per merged PDF, labelled from its title or filename, or by `labels` (Gotenberg 9.7+).
+- `extract-text` takes `format: 'markdown'` for a `.md` file with headings, lists, tables and links (Gotenberg 9.8+).
+- `optimize` takes `compressStreams`, on by default (Gotenberg 9.9+).
+
+```typescript
+const buffer = await PDF.pipe({
+    files: ['path/to/signed-contract.pdf', 'path/to/annex.pdf'],
+    stages: [
+        {
+            op: 'merge',
+            dropSignatures: true,
+            fileBookmarks: { labels: { 'annex.pdf': 'Annex' } }
+        },
+        {
+            op: 'stamp-text',
+            text: 'COPY',
+            position: 'center',
+            fontSize: 48,
+            opacity: 0.2,
+            rotation: 45
+        },
+        { op: 'clear-metadata' }
+    ]
+});
+```
 
 **Files a stage needs.** An option that names a file (`insert.source`, `stamp-image.image`, `stamp-pdf.source`, `attach.file`, `remediate.xml`, `sign.certificate`, `sign.key`) takes a `StageFile`. Chromiumly uploads it with the request and puts its name in the stage. Two different files under one name throw an error: give one of them another `name`.
 
@@ -678,6 +734,7 @@ Each stage also has its own route, with its own method. The options are the stag
 | `PDF.compose()` / `PDF.rotate()`                     | `/forms/pdf/compose`, `/rotate`                          |
 | `PDF.stampText()` / `stampImage()` / `stampPdf()`    | `/forms/pdf/stamp-text`, `/stamp-image`, `/stamp-pdf`    |
 | `PDF.setMetadata()` / `setBookmarks()` / `setForm()` | `/forms/pdf/set-metadata`, `/set-bookmarks`, `/set-form` |
+| `PDF.clearMetadata()`                                | `/forms/pdf/clear-metadata` (Gotenberg 9.11+)            |
 | `PDF.flattenForm()` / `flattenTransparency()`        | `/forms/pdf/flatten-form`, `/flatten-transparency`       |
 | `PDF.convertColors()` / `redact()` / `autotag()`     | `/forms/pdf/convert-colors`, `/redact`, `/autotag`       |
 | `PDF.attach()` / `detach()` / `extractAttachments()` | `/forms/pdf/attach`, `/detach`, `/extract-attachments`   |
@@ -724,7 +781,8 @@ The read routes answer JSON, which Chromiumly parses and types: one entry per PD
 
 ```typescript
 const info = await PDF.info({ files: ['path/to/report.pdf'] });
-// { 'report.pdf': { pages: 3, version: '1.7', encrypted: false, tagged: false, linearized: false, formFields: false } }
+// { 'report.pdf': { pages: 3, version: '1.7', encrypted: false, tagged: false, linearized: false, formFields: false, signed: false } }
+// `signed` is answered by Gotenberg 9.5 or later
 
 const metadata = await PDF.metadata({ files: ['path/to/report.pdf'] }); // title, author, …, creationDate, modDate
 const bookmarks = await PDF.bookmarks({ files: ['path/to/report.pdf'] }); // { title, pageNumber, children? }[]

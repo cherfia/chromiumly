@@ -354,6 +354,24 @@ export class LibreOfficeUtils {
             );
         }
 
+        if (options.locale) {
+            data.append('locale', options.locale);
+        }
+
+        if (options.showTrackedChanges) {
+            data.append(
+                'showTrackedChanges',
+                String(options.showTrackedChanges)
+            );
+        }
+
+        if (options.failOnMissingFonts) {
+            data.append(
+                'failOnMissingFonts',
+                String(options.failOnMissingFonts)
+            );
+        }
+
         if (options.properties) {
             LibreOfficeUtils.addPageProperties(data, options.properties);
         }
