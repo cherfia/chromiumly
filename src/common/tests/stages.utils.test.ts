@@ -2,6 +2,7 @@ import { promises } from 'fs';
 import { pathToFileURL } from 'url';
 
 import { StageUtils } from '../stages.utils';
+import { Stage } from '../stages.types';
 
 jest.mock('fs', () => ({
     ...jest.requireActual('fs'),
@@ -44,6 +45,34 @@ describe('StageUtils', () => {
                     { op: 'stamp-text', text: 'DRAFT', x: 72, y: 72 },
                     { op: 'remediate', profile: ['PDF/A-2b', 'PDF/UA-1'] }
                 ])
+            );
+        });
+
+        it('should serialize the options added up to Gotenberg 9.12', async () => {
+            const stages: Stage[] = [
+                {
+                    op: 'merge',
+                    dropSignatures: true,
+                    fileBookmarks: {
+                        label: ['title', 'filename'],
+                        labels: { 'annex.pdf': 'Annex' }
+                    }
+                },
+                {
+                    op: 'stamp-text',
+                    text: 'DRAFT',
+                    position: 'center',
+                    x: 0,
+                    y: 20
+                },
+                { op: 'extract-text', format: 'markdown' },
+                { op: 'optimize', compressStreams: false },
+                { op: 'clear-metadata', dropSignatures: true }
+            ];
+            await StageUtils.appendStages(new FormData(), stages);
+            expect(mockFormDataAppend).toHaveBeenCalledWith(
+                'stages',
+                JSON.stringify(stages)
             );
         });
 

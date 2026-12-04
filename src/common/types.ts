@@ -36,6 +36,16 @@ export type RequestInputOptions = {
     downloadFrom?: DownloadFrom;
 };
 
-/** A paper size Gotenberg knows by name. */
+/** A paper size Gotenberg knows by name. A0, A1 and A2 need Gotenberg 9.5 or later. */
 export type PaperSize =
-    'A3' | 'A4' | 'A5' | 'B4' | 'B5' | 'Letter' | 'Legal' | 'Tabloid';
+    | 'A0'
+    | 'A1'
+    | 'A2'
+    | 'A3'
+    | 'A4'
+    | 'A5'
+    | 'B4'
+    | 'B5'
+    | 'Letter'
+    | 'Legal'
+    | 'Tabloid';

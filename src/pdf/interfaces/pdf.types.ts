@@ -54,6 +54,8 @@ export type PdfInfo = {
     tagged: boolean;
     linearized: boolean;
     formFields: boolean;
+    /** Whether it carries a digital signature, unchecked. Answered by Gotenberg 9.5 or later. */
+    signed?: boolean;
 };
 
 export type PdfMetadata = Omit<SetMetadataStage, 'op'>;
