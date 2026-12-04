@@ -3941,7 +3941,7 @@ __metadata:
     "@types/node": "npm:26.6.11"
     "@typescript-eslint/eslint-plugin": "npm:8.74.0"
     "@typescript-eslint/parser": "npm:8.74.0"
-    commitizen: "npm:4.3.2"
+    commitizen: "npm:5.0.1"
     config: "npm:5.x"
     dotenv: "npm:18.x"
     eslint: "npm:10.2.0"
@@ -4108,29 +4108,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"commitizen@npm:4.3.2":
-  version: 4.3.2
-  resolution: "commitizen@npm:4.3.2"
+"commitizen@npm:5.0.1":
+  version: 5.0.1
+  resolution: "commitizen@npm:5.0.1"
   dependencies:
     cachedir: "npm:2.4.0"
     cz-conventional-changelog: "npm:3.3.0"
-    dedent: "npm:0.7.0"
-    detect-indent: "npm:6.1.0"
-    find-node-modules: "npm:^2.1.2"
-    find-root: "npm:1.1.0"
-    fs-extra: "npm:9.1.0"
-    glob: "npm:7.2.3"
+    dedent: "npm:1.7.2"
+    detect-indent: "npm:7.0.2"
+    glob: "npm:15.0.0"
     inquirer: "npm:8.2.7"
-    is-utf8: "npm:^0.2.1"
-    lodash: "npm:4.18.1"
     minimist: "npm:1.2.8"
-    strip-bom: "npm:4.0.0"
-    strip-json-comments: "npm:3.1.1"
+    strip-json-comments: "npm:5.1.0"
   bin:
     commitizen: bin/commitizen
     cz: bin/git-cz
     git-cz: bin/git-cz
-  checksum: 10c0/6545bddf925df1c0fe41136d7fc7e7741dc4ebfe43cc86fbaf96d4459bcdf103e0bb06719c82055ad4837cbe1c468af822c326086839c8e7becd56d85e28dd28
+  checksum: 10c0/03ebe88917c36342897858dd6cd0c00dcd6e3804fbc8c6c899115ed1c4a3df32a5adc70dd3ec61515ebf307738fbeb4c7f616b9eed046e7bb6b278f9e6a19887
   languageName: node
   linkType: hard
 
@@ -4460,6 +4454,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"dedent@npm:1.7.2":
+  version: 1.7.2
+  resolution: "dedent@npm:1.7.2"
+  peerDependencies:
+    babel-plugin-macros: ^3.1.0
+  peerDependenciesMeta:
+    babel-plugin-macros:
+      optional: true
+  checksum: 10c0/acaff07cac355b93f17b1b17ebbb84d3cc55af6ab4b7814c3f505e061903e168bc6bf9ddce331552d64dee1525f0b4c549c9ade46aebfac6f69caaed74e90751
+  languageName: node
+  linkType: hard
+
 "dedent@npm:^1.6.0":
   version: 1.6.0
   resolution: "dedent@npm:1.6.0"
@@ -4557,6 +4563,13 @@ __metadata:
   version: 6.1.0
   resolution: "detect-indent@npm:6.1.0"
   checksum: 10c0/dd83cdeda9af219cf77f5e9a0dc31d828c045337386cfb55ce04fad94ba872ee7957336834154f7647b89b899c3c7acc977c57a79b7c776b506240993f97acc7
+  languageName: node
+  linkType: hard
+
+"detect-indent@npm:7.0.2":
+  version: 7.0.2
+  resolution: "detect-indent@npm:7.0.2"
+  checksum: 10c0/adb1334ca3fe516dc6817aff0a777540b88643ab92fe13a72d0f5d12721ca796ffdd0e5fedb7b45e6e82657156c6ad44f5d5758157f0439532ae7d07b595146b
   languageName: node
   linkType: hard
 
@@ -5311,6 +5324,16 @@ __metadata:
   dependencies:
     is-glob: "npm:^4.0.3"
   checksum: 10c0/317034d88654730230b3f43bb7ad4f7c90257a426e872ea0bf157473ac61c99bf5d205fad8f0185f989be8d2fa6d3c7dce1645d99d545b6ea9089c39f838e7f8
+  languageName: node
+  linkType: hard
+
+"glob@npm:15.0.0":
+  version: 15.0.0
+  resolution: "glob@npm:15.0.0"
+  dependencies:
+    minimatch: "npm:^11.0.5"
+    path-scurry: "npm:^4.1.0"
+  checksum: 10c0/b31eb85d626c005aa511974780dfd720e733339fff38387571d60bc70ae925fe9e7084516df37ef465eec6f1271d0450a3eeaf9ad2b952d612ddeb9d9dbe38ca
   languageName: node
   linkType: hard
 
@@ -6798,13 +6821,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash@npm:4.18.1":
-  version: 4.18.1
-  resolution: "lodash@npm:4.18.1"
-  checksum: 10c0/757228fc68805c59789e82185135cf85f05d0b2d3d54631d680ca79ec21944ec8314d4533639a14b8bcfbd97a517e78960933041a5af17ecb693ec6eecb99a27
-  languageName: node
-  linkType: hard
-
 "log-symbols@npm:^4.1.0":
   version: 4.1.0
   resolution: "log-symbols@npm:4.1.0"
@@ -6999,6 +7015,16 @@ __metadata:
     "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
     brace-expansion: "npm:^5.0.12"
   checksum: 10c0/17c8b5caebaa8c1ecc1c6d58028d192f0e94ebe03976bb9f348920c107cde3185614f74543fe40dfc79ecf0bd74158b816633fc9a8f66da32c0d5327ecbb91e9
+  languageName: node
+  linkType: hard
+
+"minimatch@npm:^11.0.5":
+  version: 11.0.10
+  resolution: "minimatch@npm:11.0.10"
+  dependencies:
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
+    brace-expansion: "npm:^5.0.12"
+  checksum: 10c0/076259fbe3668047a9ca9ac46aac1eccf3cf2e2ffa6df3ff1fab0f0d628cd197b5d30576639b7e3c7e99a1966a5a5eb6eb5260108f76877c1a73339eabf7c70c
   languageName: node
   linkType: hard
 
@@ -7578,6 +7604,13 @@ __metadata:
     lru-cache: "npm:^11.0.0"
     minipass: "npm:^7.1.2"
   checksum: 10c0/b35ad37cf6557a87fd057121ce2be7695380c9138d93e87ae928609da259ea0a170fac6f3ef1eb3ece8a068e8b7f2f3adf5bb2374cf4d4a57fe484954fcc9482
+  languageName: node
+  linkType: hard
+
+"path-scurry@npm:^4.1.0":
+  version: 4.1.0
+  resolution: "path-scurry@npm:4.1.0"
+  checksum: 10c0/005c184e0271763b85d2a2a8bcc0b87a2881d3af56401484f960681b517e8f76f7d7a6b683ff6922d756a232ac48b11fb8f075080e97ef62708f3fd36349f204
   languageName: node
   linkType: hard
 
@@ -8272,6 +8305,13 @@ __metadata:
   version: 3.1.1
   resolution: "strip-json-comments@npm:3.1.1"
   checksum: 10c0/9681a6257b925a7fa0f285851c0e613cc934a50661fa7bb41ca9cbbff89686bb4a0ee366e6ecedc4daafd01e83eee0720111ab294366fe7c185e935475ebcecd
+  languageName: node
+  linkType: hard
+
+"strip-json-comments@npm:5.1.0":
+  version: 5.1.0
+  resolution: "strip-json-comments@npm:5.1.0"
+  checksum: 10c0/71d4d692bc5fd3a717787cfeae7cd0468c0607c2dd22c0e7ffbafad1bc71aa14c8f817cdcf6d0e217b670d386ce8f1451391fc4e880a3cd46b8f562b4c58aa34
   languageName: node
   linkType: hard
 
