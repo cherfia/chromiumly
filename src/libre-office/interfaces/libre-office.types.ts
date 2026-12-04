@@ -66,6 +66,9 @@ export type ConversionOptions = OutputOptions &
         hideViewerWindowControls?: boolean; // Hide viewer window controls (default false)
         useTransitionEffects?: boolean; // Use transition effects for Impress slides (default true)
         openBookmarkLevels?: number; // Number of open bookmark levels on open (-1 for all, default -1)
+        locale?: string; // BCP 47 tag, such as 'de-DE', for dates, numbers, currencies and the default page size (Gotenberg 9.4+)
+        showTrackedChanges?: boolean; // Show tracked changes marked up instead of accepting them (Gotenberg 9.10+)
+        failOnMissingFonts?: boolean; // Answer 409 when the document uses fonts the server lacks (Gotenberg 9.12+)
         webhook?: WebhookOptions;
         /** Draws this text on every page. Set it or `nativeTiledWatermarkText`, not both. */
         nativeWatermarkText?: string;
