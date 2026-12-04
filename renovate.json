@@ -1,6 +1,7 @@
 {
     "extends": ["config:base"],
     "reviewers": ["cherfia"],
+    "minimumReleaseAge": "1 day",
     "packageRules": [
         {
             "description": "Lock node-fetch version to 2.6.2",
