@@ -1,5 +1,41 @@
 # Changelog
 
+## [7.1.0](https://github.com/cherfia/chromiumly/compare/7.0.0...7.1.0) (2026-12-04)
+
+### Features
+
+- **libre-office:** add locale, showTrackedChanges and failOnMissingFonts ([4a0c126](https://github.com/cherfia/chromiumly/commit/4a0c1264d2d9714d3ef8e1705e392c1e7ed9bbe8))
+- **pdf:** support the stages and options of Gotenberg 9.4 to 9.12 ([373a56f](https://github.com/cherfia/chromiumly/commit/373a56f0e9546244f0426ee1d1fad507bdcc388c))
+
+### Documentation
+
+- document the Gotenberg 9.4 to 9.12 options ([09d335d](https://github.com/cherfia/chromiumly/commit/09d335d3bf547c6bfcb74628cec13f9818937695))
+
+### Chores
+
+- **deps:** update babel monorepo to v8.1.5 ([#953](https://github.com/cherfia/chromiumly/issues/953)) ([14f5129](https://github.com/cherfia/chromiumly/commit/14f51298ef78b4b00beee44fd92dea0b4161050a))
+- **deps:** update commitlint monorepo to v21.3.0 ([#950](https://github.com/cherfia/chromiumly/issues/950)) ([a64d383](https://github.com/cherfia/chromiumly/commit/a64d3833a301d609f6c5918f4a60a6e9b2aaf639))
+- **deps:** update dependency @babel/core to v8.1.2 ([#935](https://github.com/cherfia/chromiumly/issues/935)) ([d5b30bd](https://github.com/cherfia/chromiumly/commit/d5b30bd279ec4ec714e64377fdaea30284df19ca))
+- **deps:** update dependency @babel/core to v8.1.3 ([#940](https://github.com/cherfia/chromiumly/issues/940)) ([38f608c](https://github.com/cherfia/chromiumly/commit/38f608cd092a9c1c3d3caee42101be763153bfba))
+- **deps:** update dependency @babel/core to v8.1.4 ([#944](https://github.com/cherfia/chromiumly/issues/944)) ([1306459](https://github.com/cherfia/chromiumly/commit/1306459b27b43ff5cb1fb2dd331ad7e952af0414))
+- **deps:** update dependency @types/node to v26.6.11 ([#942](https://github.com/cherfia/chromiumly/issues/942)) ([8147774](https://github.com/cherfia/chromiumly/commit/81477740d1b9a069cd746d4f9ef137b350f2e55e))
+- **deps:** update dependency commitizen to v5 ([583dc0d](https://github.com/cherfia/chromiumly/commit/583dc0dfa39e65076bb212565dd8a840dd43fae0))
+- **deps:** update dependency dotenv to v18.0.10 ([#936](https://github.com/cherfia/chromiumly/issues/936)) ([ec16b82](https://github.com/cherfia/chromiumly/commit/ec16b8271f94c16cedb4d6b6bcdd402c4c3842b9))
+- **deps:** update dependency eslint-config-prettier to v10.1.9 ([#948](https://github.com/cherfia/chromiumly/issues/948)) ([869638f](https://github.com/cherfia/chromiumly/commit/869638f78eaa3c11585c5dbb6f8d82f8ab333763))
+- **deps:** update dependency globals to v17.15.0 ([#955](https://github.com/cherfia/chromiumly/issues/955)) ([c75e6ed](https://github.com/cherfia/chromiumly/commit/c75e6ed6bda23548108010bd52dee93a26e350e7))
+- **deps:** update dependency lint-staged to v17.6.1 ([#938](https://github.com/cherfia/chromiumly/issues/938)) ([55e3b71](https://github.com/cherfia/chromiumly/commit/55e3b7121a39c2eea4c3c307aa543caf5707a99f))
+- **deps:** update dependency lint-staged to v17.6.2 ([#945](https://github.com/cherfia/chromiumly/issues/945)) ([b9fe7a9](https://github.com/cherfia/chromiumly/commit/b9fe7a9c733c3c0e0514fd056a98fdb8cbf20c08))
+- **deps:** update dependency lint-staged to v17.6.3 ([5536550](https://github.com/cherfia/chromiumly/commit/55365505c9f08672e9b0a92ab80d45c810a96ec8))
+- **deps:** update dependency prettier to v3.10.1 ([#941](https://github.com/cherfia/chromiumly/issues/941)) ([029c7ad](https://github.com/cherfia/chromiumly/commit/029c7adc0c02aa22e634d489fba88249a24316aa))
+- **deps:** update dependency prettier to v3.10.2 ([d7861e0](https://github.com/cherfia/chromiumly/commit/d7861e0d20a212066faac28a96a7025c5dda737f))
+- **deps:** update dependency release-it to v21.1.3 ([#946](https://github.com/cherfia/chromiumly/issues/946)) ([ec949ae](https://github.com/cherfia/chromiumly/commit/ec949ae019a0014df620851e8fe08fdc4f39d93a))
+- **deps:** update node.js to v26.13.1 ([#939](https://github.com/cherfia/chromiumly/issues/939)) ([b22ea63](https://github.com/cherfia/chromiumly/commit/b22ea63d775d6ae3ab028a92015e94fb5c5824b9))
+- **deps:** update node.js to v26.14.0 ([#951](https://github.com/cherfia/chromiumly/issues/951)) ([94894d5](https://github.com/cherfia/chromiumly/commit/94894d57704291c78a952ecb414c17a3fcf12bb1))
+- **deps:** update typescript-eslint monorepo to v8.73.0 ([#937](https://github.com/cherfia/chromiumly/issues/937)) ([c5138d6](https://github.com/cherfia/chromiumly/commit/c5138d6411f1b6c5717d0c6917ad25b71e0a41ce))
+- **deps:** update typescript-eslint monorepo to v8.74.0 ([#949](https://github.com/cherfia/chromiumly/issues/949)) ([843688b](https://github.com/cherfia/chromiumly/commit/843688b734032683bd4f1dde7c4956fde222fe21))
+- **deps:** update yarn to v4.19.0 ([#943](https://github.com/cherfia/chromiumly/issues/943)) ([d2a5b88](https://github.com/cherfia/chromiumly/commit/d2a5b881a50dfc5351c81e2720519293ab2b72e1))
+- **renovate:** wait one day before proposing new releases ([46fa236](https://github.com/cherfia/chromiumly/commit/46fa236e7e73cca5fae502dcbe7b581abd775bd7))
+
 ## [7.0.0](https://github.com/cherfia/chromiumly/compare/6.0.0...7.0.0) (2026-11-09)
 
 ### ⚠ BREAKING CHANGES
