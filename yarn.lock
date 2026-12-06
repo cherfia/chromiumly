@@ -3941,7 +3941,7 @@ __metadata:
     "@types/node": "npm:26.6.11"
     "@typescript-eslint/eslint-plugin": "npm:8.74.0"
     "@typescript-eslint/parser": "npm:8.74.0"
-    commitizen: "npm:5.0.1"
+    commitizen: "npm:5.0.2"
     config: "npm:5.x"
     dotenv: "npm:18.x"
     eslint: "npm:10.2.0"
@@ -4108,9 +4108,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"commitizen@npm:5.0.1":
-  version: 5.0.1
-  resolution: "commitizen@npm:5.0.1"
+"commitizen@npm:5.0.2":
+  version: 5.0.2
+  resolution: "commitizen@npm:5.0.2"
   dependencies:
     cachedir: "npm:2.4.0"
     cz-conventional-changelog: "npm:3.3.0"
@@ -4124,7 +4124,7 @@ __metadata:
     commitizen: bin/commitizen
     cz: bin/git-cz
     git-cz: bin/git-cz
-  checksum: 10c0/03ebe88917c36342897858dd6cd0c00dcd6e3804fbc8c6c899115ed1c4a3df32a5adc70dd3ec61515ebf307738fbeb4c7f616b9eed046e7bb6b278f9e6a19887
+  checksum: 10c0/acaee0d345a459c0203282aab89fbeeba4a3818698a5f01ab272b3421a385a99eeb2c092e8f65069807a4d7dca802247ac6022ae4fc5a9dfee9cacf1d0458356
   languageName: node
   linkType: hard
 
