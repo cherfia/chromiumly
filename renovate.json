@@ -1,26 +1,21 @@
 {
-    "extends": ["config:base"],
+    "extends": ["config:recommended"],
     "reviewers": ["cherfia"],
     "minimumReleaseAge": "1 day",
+    "osvVulnerabilityAlerts": true,
+    "lockFileMaintenance": {
+        "enabled": true,
+        "schedule": ["before 6am on monday"]
+    },
     "packageRules": [
         {
-            "description": "Lock node-fetch version to 2.6.2",
-            "matchPackageNames": ["node-fetch"],
-            "enabled": false
-        },
-        {
-            "description": "Lock inquirer version to 8",
-            "matchPackageNames": ["inquirer"],
-            "enabled": false
-        },
-        {
-            "description": "Lock eslint version to 8.57.0",
-            "matchPackageNames": ["eslint"],
-            "enabled": false
-        },
-        {
             "description": "Enable auto-merge",
-            "matchUpdateTypes": ["minor", "patch", "digest"],
+            "matchUpdateTypes": [
+                "minor",
+                "patch",
+                "digest",
+                "lockFileMaintenance"
+            ],
             "automerge": true,
             "automergeType": "branch"
         }
