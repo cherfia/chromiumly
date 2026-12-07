@@ -1,5 +1,20 @@
 # Changelog
 
+## [7.1.1](https://github.com/cherfia/chromiumly/compare/7.1.0...7.1.1) (2026-12-07)
+
+### Documentation
+
+- rewrite the 7.1.0 changelog entry ([954a3dd](https://github.com/cherfia/chromiumly/commit/954a3ddeae4609a573dde4adb913f08de4a593f9))
+- shorten the README and point to docs.chromiumly.dev ([2bca37d](https://github.com/cherfia/chromiumly/commit/2bca37d36e53242187dd87d6e7def321dbd56a9e))
+
+### Chores
+
+- **deps:** patch vulnerable transitive dev dependencies ([d09619d](https://github.com/cherfia/chromiumly/commit/d09619df1b4334d5c242612ead48666350b333ca))
+- **deps:** update dependency commitizen to v5.0.2 ([#959](https://github.com/cherfia/chromiumly/issues/959)) ([2da1cdc](https://github.com/cherfia/chromiumly/commit/2da1cdc0014656ab7eec54433af9be2c7c7c8ea0))
+- **deps:** update dependency commitizen to v6 ([bef41a1](https://github.com/cherfia/chromiumly/commit/bef41a17cdea7966ef5e8a6d154dacced3a87335))
+- **deps:** update dependency inquirer to v14 ([8cde936](https://github.com/cherfia/chromiumly/commit/8cde936007e2d4776b43f9f0f2dcc8c41a5c5387))
+- **renovate:** stop updating yarn resolutions ([e53d64d](https://github.com/cherfia/chromiumly/commit/e53d64df184be6b5eccc141670d9f7f9ec8d5d8f))
+
 ## [7.1.0](https://github.com/cherfia/chromiumly/compare/7.0.0...7.1.0) (2026-12-04)
 
 Chromiumly 7.1.0 adds the options of **Gotenberg 9.4 to 9.12**. It still works with every Gotenberg 9 release. Each option below needs the Gotenberg release it names: an older server answers 400 to an option it doesn't know, and Chromiumly only sends the options you set. Nothing changes for existing code.
