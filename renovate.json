@@ -18,6 +18,11 @@
             ],
             "automerge": true,
             "automergeType": "branch"
+        },
+        {
+            "description": "Leave yarn resolutions alone: they pin the lowest patched version of a transitive dependency and are removed once upstream catches up",
+            "matchDepTypes": ["resolutions"],
+            "enabled": false
         }
     ]
 }
