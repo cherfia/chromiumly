@@ -85,6 +85,13 @@ export class ChromiumUtils {
             );
         }
 
+        if (options.ignoreResourceLoadingFailedDomains) {
+            data.append(
+                'ignoreResourceLoadingFailedDomains',
+                JSON.stringify(options.ignoreResourceLoadingFailedDomains)
+            );
+        }
+
         if (options.failOnConsoleExceptions) {
             data.append(
                 'failOnConsoleExceptions',
