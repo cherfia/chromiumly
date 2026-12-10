@@ -1,5 +1,17 @@
 # Changelog
 
+## [7.2.0](https://github.com/cherfia/chromiumly/compare/7.1.1...7.2.0) (2026-12-10)
+
+### Features
+
+- **chromium:** add ignoreResourceLoadingFailedDomains ([c2e654b](https://github.com/cherfia/chromiumly/commit/c2e654bf35148e3e970ca2f68855c1689b9fb85b))
+
+### Chores
+
+- **deps:** update dependency eslint to v10.16.0 ([#967](https://github.com/cherfia/chromiumly/issues/967)) ([f578026](https://github.com/cherfia/chromiumly/commit/f578026d529f50280fae5b1a7fe59195f976c924))
+- **deps:** update dependency inquirer to v15 ([701bfae](https://github.com/cherfia/chromiumly/commit/701bfae9cfc6b4ef34d16a89aa9b7f5983160a94))
+- **deps:** update dependency lint-staged to v17.7.0 ([#968](https://github.com/cherfia/chromiumly/issues/968)) ([7a9f140](https://github.com/cherfia/chromiumly/commit/7a9f140ba9f100d89372caa64b9cdc3096573ea3))
+
 ## [7.1.1](https://github.com/cherfia/chromiumly/compare/7.1.0...7.1.1) (2026-12-07)
 
 ### Documentation
