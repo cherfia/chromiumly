@@ -353,6 +353,7 @@ describe('ScreenshotUtils', () => {
                         'analytics.example.com'
                     ],
                     failOnResourceLoadingFailed: true,
+                    ignoreResourceLoadingFailedDomains: ['sentry.io'],
                     skipNetworkIdleEvent: false,
                     skipNetworkAlmostIdleEvent: false,
                     failOnConsoleExceptions: true,
@@ -397,6 +398,10 @@ describe('ScreenshotUtils', () => {
                         ])
                     ],
                     ['failOnResourceLoadingFailed', 'true'],
+                    [
+                        'ignoreResourceLoadingFailedDomains',
+                        JSON.stringify(['sentry.io'])
+                    ],
                     ['failOnConsoleExceptions', 'true'],
                     ['skipNetworkIdleEvent', 'false'],
                     ['skipNetworkAlmostIdleEvent', 'false'],

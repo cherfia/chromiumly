@@ -988,6 +988,7 @@ describe('ConverterUtils', () => {
                         'analytics.example.com'
                     ],
                     failOnResourceLoadingFailed: true,
+                    ignoreResourceLoadingFailedDomains: ['sentry.io'],
                     failOnConsoleExceptions: true,
                     failOnConsoleMessageTypes: ['error'],
                     skipNetworkIdleEvent: false,
@@ -1041,6 +1042,10 @@ describe('ConverterUtils', () => {
                         ])
                     ],
                     ['failOnResourceLoadingFailed', 'true'],
+                    [
+                        'ignoreResourceLoadingFailedDomains',
+                        JSON.stringify(['sentry.io'])
+                    ],
                     ['failOnConsoleExceptions', 'true'],
                     ['failOnConsoleMessageTypes', JSON.stringify(['error'])],
                     ['skipNetworkIdleEvent', 'false'],

@@ -30,6 +30,7 @@ export type ChromiumOptions = RequestInputOptions & {
     failOnResourceHttpStatusCodes?: number[]; // Return a 409 Conflict response if a resource's HTTP status code is in the list (default None)
     ignoreResourceHttpStatusDomains?: string[]; // Exclude resources from failOnResourceHttpStatusCodes checks based on their hostname. Matches exact domains or subdomains.
     failOnResourceLoadingFailed?: boolean; // Return a 409 Conflict response if the resource loading failed (default false)
+    ignoreResourceLoadingFailedDomains?: string[]; // Exclude resources from failOnResourceLoadingFailed checks based on their hostname. Matches exact domains or subdomains (Gotenberg 9.13).
     skipNetworkIdleEvent?: boolean; // Do not wait for Chromium network to be idle (default true)
     skipNetworkAlmostIdleEvent?: boolean; // Do not wait for Chromium network to be almost idle (default true)
     cookies?: Cookie[]; // Cookies to set before loading.
