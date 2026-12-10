@@ -2,30 +2,42 @@
 
 ## [7.2.0](https://github.com/cherfia/chromiumly/compare/7.1.1...7.2.0) (2026-12-10)
 
-### Features
+Chromiumly 7.2.0 adds the new Chromium option of **Gotenberg 9.13**. It still works with every Gotenberg 9 release: an older server answers 400 to an option it doesn't know, and Chromiumly only sends the options you set. Nothing changes for existing code.
 
-- **chromium:** add ignoreResourceLoadingFailedDomains ([c2e654b](https://github.com/cherfia/chromiumly/commit/c2e654bf35148e3e970ca2f68855c1689b9fb85b))
+### Chromium
 
-### Chores
+- **`ignoreResourceLoadingFailedDomains`** lists domains whose failed resource loads don't count towards `failOnResourceLoadingFailed`. It matches exact domains and their subdomains, like `ignoreResourceHttpStatusDomains` does for `failOnResourceHttpStatusCodes`. A third-party request that fails on the network, such as an analytics or error-reporting beacon, no longer fails the conversion with 409. A failure of the page itself always counts (Gotenberg 9.13). It's on the URL, HTML and Markdown converters and their screenshot counterparts.
 
-- **deps:** update dependency eslint to v10.16.0 ([#967](https://github.com/cherfia/chromiumly/issues/967)) ([f578026](https://github.com/cherfia/chromiumly/commit/f578026d529f50280fae5b1a7fe59195f976c924))
-- **deps:** update dependency inquirer to v15 ([701bfae](https://github.com/cherfia/chromiumly/commit/701bfae9cfc6b4ef34d16a89aa9b7f5983160a94))
-- **deps:** update dependency lint-staged to v17.7.0 ([#968](https://github.com/cherfia/chromiumly/issues/968)) ([7a9f140](https://github.com/cherfia/chromiumly/commit/7a9f140ba9f100d89372caa64b9cdc3096573ea3))
+```typescript
+const buffer = await new UrlConverter().convert({
+    url: 'https://www.example.com/',
+    failOnResourceLoadingFailed: true,
+    ignoreResourceLoadingFailedDomains: ['sentry.io', 'analytics.example.com']
+});
+```
+
+### Maintenance
+
+- Dependency updates in development: ESLint 10.16.0, lint-staged 17.7.0 and inquirer 15.
 
 ## [7.1.1](https://github.com/cherfia/chromiumly/compare/7.1.0...7.1.1) (2026-12-07)
 
+Chromiumly 7.1.1 is a maintenance release. The library code is unchanged from 7.1.0, so there's nothing to update in your code.
+
 ### Documentation
 
-- rewrite the 7.1.0 changelog entry ([954a3dd](https://github.com/cherfia/chromiumly/commit/954a3ddeae4609a573dde4adb913f08de4a593f9))
-- shorten the README and point to docs.chromiumly.dev ([2bca37d](https://github.com/cherfia/chromiumly/commit/2bca37d36e53242187dd87d6e7def321dbd56a9e))
+- **Shorter README.** The README now covers installation, configuration, a quick start and Gotenberg compatibility, and links each feature to its page on **[docs.chromiumly.dev](https://docs.chromiumly.dev/)**, which holds the full guides and API reference. Old links to README sections such as `#stages` no longer work; the same content is on the docs site ([#961](https://github.com/cherfia/chromiumly/pull/961)).
+- The 7.1.0 changelog entry now matches its release notes ([#958](https://github.com/cherfia/chromiumly/pull/958)).
 
-### Chores
+### Security
 
-- **deps:** patch vulnerable transitive dev dependencies ([d09619d](https://github.com/cherfia/chromiumly/commit/d09619df1b4334d5c242612ead48666350b333ca))
-- **deps:** update dependency commitizen to v5.0.2 ([#959](https://github.com/cherfia/chromiumly/issues/959)) ([2da1cdc](https://github.com/cherfia/chromiumly/commit/2da1cdc0014656ab7eec54433af9be2c7c7c8ea0))
-- **deps:** update dependency commitizen to v6 ([bef41a1](https://github.com/cherfia/chromiumly/commit/bef41a17cdea7966ef5e8a6d154dacced3a87335))
-- **deps:** update dependency inquirer to v14 ([8cde936](https://github.com/cherfia/chromiumly/commit/8cde936007e2d4776b43f9f0f2dcc8c41a5c5387))
-- **renovate:** stop updating yarn resolutions ([e53d64d](https://github.com/cherfia/chromiumly/commit/e53d64df184be6b5eccc141670d9f7f9ec8d5d8f))
+- **Patched vulnerable development dependencies.** The lockfile now uses patched versions of `fast-uri`, `js-yaml`, `brace-expansion`, `cross-spawn`, `ip-address`, `glob`, `minimatch` and others, closing all but the `tar` Dependabot alerts ([#962](https://github.com/cherfia/chromiumly/pull/962)). These were all in build and test tooling: Chromiumly has no runtime dependencies, so installing it never pulled them in.
+- `tar` stays on 7.x because node-gyp doesn't work with `tar` 8 yet. It only reaches node-gyp, which unpacks Node headers from nodejs.org, so those alerts are dismissed as tolerable risk until node-gyp supports `tar` 8.
+
+### Maintenance
+
+- Dependency updates in development: commitizen 6 and inquirer 14.
+- Renovate now runs weekly lockfile maintenance and OSV vulnerability alerts, no longer blocks `eslint` and `inquirer` updates, and leaves the security overrides in `resolutions` alone ([#962](https://github.com/cherfia/chromiumly/pull/962), [#965](https://github.com/cherfia/chromiumly/pull/965)).
 
 ## [7.1.0](https://github.com/cherfia/chromiumly/compare/7.0.0...7.1.0) (2026-12-04)
 
