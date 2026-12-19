@@ -3822,7 +3822,7 @@ __metadata:
     jest-junit: "npm:17.0.0"
     lint-staged: "npm:^17.0.0"
     prettier: "npm:3.10.3"
-    release-it: "npm:21.2.0"
+    release-it: "npm:21.3.0"
     ts-jest: "npm:29.4.15"
     ts-node: "npm:10.9.2"
     tslib: "npm:2.9.1"
@@ -7121,9 +7121,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"release-it@npm:21.2.0":
-  version: 21.2.0
-  resolution: "release-it@npm:21.2.0"
+"release-it@npm:21.3.0":
+  version: 21.3.0
+  resolution: "release-it@npm:21.3.0"
   dependencies:
     "@inquirer/prompts": "npm:8.8.2"
     "@octokit/rest": "npm:22.0.1"
@@ -7149,7 +7149,7 @@ __metadata:
     wildcard-match: "npm:5.1.6"
   bin:
     release-it: bin/release-it.js
-  checksum: 10c0/0a9374893117bc0de437f7cd5bd88fdf7ec23cbfc3a35a554888599f4e709cd341fc2c12d008593a8ffd3b6f18d168500559845388632cb6d5334eeb9c59c063
+  checksum: 10c0/432593c8ab250f6ad30ff1eabe98ed862b327c5b1c1e9c7f11ec309b14e9473d83b025f28b5fc76de170983e57cdaeff2e85616359c82f5f6182f7a3227eebe1
   languageName: node
   linkType: hard
 
