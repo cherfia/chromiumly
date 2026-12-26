@@ -59,7 +59,7 @@
         "@types/node": "26.6.12",
         "@typescript-eslint/eslint-plugin": "8.77.0",
         "@typescript-eslint/parser": "8.77.0",
-        "commitizen": "6.1.0",
+        "commitizen": "6.1.1",
         "eslint": "10.17.0",
         "eslint-config-prettier": "^10.1.8",
         "globals": "^17.5.0",
