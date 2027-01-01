@@ -4528,13 +4528,13 @@ __metadata:
   linkType: hard
 
 "eslint-config-prettier@npm:^10.1.8":
-  version: 10.2.0
-  resolution: "eslint-config-prettier@npm:10.2.0"
+  version: 10.3.0
+  resolution: "eslint-config-prettier@npm:10.3.0"
   peerDependencies:
     eslint: ">=7.0.0"
   bin:
     eslint-config-prettier: bin/cli.js
-  checksum: 10c0/5b440e6e639e9df10e766696091a2427f665b533ec1d44702c4a3ef8b19d633a82a0e313689fab65893b7d172559435d38f55f39a457d6ddb0bc28516d0b530f
+  checksum: 10c0/383522b401686fec0246e7b63e3b218fe38c5a90ce0aeab6fc9de0088e810d78f99a68099826f87e931c0651f90f79e33cbafba45f949a855fefad7b571f6e8a
   languageName: node
   linkType: hard
 
